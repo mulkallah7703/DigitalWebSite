@@ -149,7 +149,7 @@ export function PortfolioPage({ contentByLang }: { contentByLang: { ar: Portfoli
           <div className="space-y-5">
             {content.innovations.map((item) => (
               <div key={`${item.badge}-${item.name}`} className="rounded-2xl border bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-pink-500/10 p-6 sm:p-10">
-                <span className="inline-flex text-xs font-medium rounded-md bg-background/70 border px-3 py-1 mb-4">
+                <span className="inline-block max-w-full break-words text-xs font-medium rounded-md bg-background/70 border px-3 py-1 mb-4">
                   {item.badge}
                 </span>
                 <h3 className="text-2xl font-semibold mb-3 max-w-3xl">{item.name}</h3>

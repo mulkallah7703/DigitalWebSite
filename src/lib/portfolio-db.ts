@@ -511,37 +511,39 @@ async function readBundle(client: DbClient): Promise<PortfolioBundle | null> {
   }
 }
 
+// Stable int key for pg_advisory_xact_lock. Public page loads must not call this:
+// preview and production share the same Neon database, and a check-then-insert
+// on concurrent requests previously created a duplicate legal-patent row.
+const INNOVATION_BACKFILL_LOCK = 82917403
+
 async function ensureDefaultInnovations(client: PrismaClient) {
   const profile = await client.portfolioProfile.findUnique({ where: { id: 'default' } })
   if (!profile) return
 
-  const defaults = buildDefaultBundle().innovations
-  const existing = await client.portfolioInnovation.findMany({ orderBy: { sortOrder: 'asc' } })
-  const names = new Set(existing.map((item) => item.nameAr.trim()))
-  const missing = defaults.filter((item) => item.nameAr.trim() && !names.has(item.nameAr.trim()))
-  if (!missing.length) return
-
-  const maxSort = existing.reduce((max, item) => Math.max(max, item.sortOrder), -1)
-  await client.portfolioInnovation.createMany({
-    data: missing.map((item, index) => ({
-      badgeAr: item.badgeAr,
-      badgeEn: item.badgeEn,
-      nameAr: item.nameAr,
-      nameEn: item.nameEn,
-      bodyAr: item.bodyAr,
-      bodyEn: item.bodyEn,
-      sortOrder: maxSort + 1 + index,
-    })),
+  await client.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(${INNOVATION_BACKFILL_LOCK})`
+    const defaults = buildDefaultBundle().innovations
+    const existing = await tx.portfolioInnovation.findMany({ orderBy: { sortOrder: 'asc' } })
+    const names = new Set(existing.map((item) => item.nameAr.trim()))
+    const missing = defaults.filter((item) => item.nameAr.trim() && !names.has(item.nameAr.trim()))
+    if (!missing.length) return
+    const maxSort = existing.reduce((max, item) => Math.max(max, item.sortOrder), -1)
+    await tx.portfolioInnovation.createMany({
+      data: missing.map((item, index) => ({
+        badgeAr: item.badgeAr,
+        badgeEn: item.badgeEn,
+        nameAr: item.nameAr,
+        nameEn: item.nameEn,
+        bodyAr: item.bodyAr,
+        bodyEn: item.bodyEn,
+        sortOrder: maxSort + 1 + index,
+      })),
+    })
   })
 }
 
 export async function loadPortfolioViews(client: PrismaClient = db): Promise<Record<Lang, PortfolioView>> {
   try {
-    try {
-      await ensureDefaultInnovations(client)
-    } catch (error) {
-      console.error('[portfolio] ensureDefaultInnovations', error)
-    }
     const bundle = await readBundle(client)
     if (!bundle) return staticViews()
     return { ar: viewFromBundle(bundle, 'ar'), en: viewFromBundle(bundle, 'en') }
@@ -553,11 +555,6 @@ export async function loadPortfolioViews(client: PrismaClient = db): Promise<Rec
 
 export async function loadPortfolioBundle(client: PrismaClient = db): Promise<PortfolioBundle> {
   try {
-    try {
-      await ensureDefaultInnovations(client)
-    } catch (error) {
-      console.error('[portfolio] ensureDefaultInnovations', error)
-    }
     const bundle = await readBundle(client)
     if (bundle) return bundle
   } catch (error) {
