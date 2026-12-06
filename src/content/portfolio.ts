@@ -188,14 +188,14 @@ const ar: PortfolioContent = {
   ],
   innovationEyebrow: 'الابتكار',
   innovationTitle: 'الابتكار وبراءة الاختراع',
-  innovationBadge: 'براءة اختراع · ابتكار حائز على جائزة',
+  innovationBadge: 'براءة اختراع · الهيئة السعودية للملكية الفكرية · ابتكار حائز على جائزة',
   innovationName:
     'نظام صحي ذكي للتنبؤ المبكر بمخاطر القلب والسكتة الدماغية والاستجابة للطوارئ',
   innovationBody:
     'نظام مدعوم بالذكاء الاصطناعي مصمم للتنبؤ بالحالات الطبية الحرجة في مرحلة مبكرة، من خلال المراقبة الذكية والتحليلات التنبؤية وتقنيات الاستجابة الفورية للطوارئ — يجمع بين رؤية الحاسوب والأجهزة القابلة للارتداء لإنقاذ الوقت الأثمن في الحالات الحرجة.',
   innovations: [
     {
-      badge: 'براءة اختراع · ابتكار حائز على جائزة',
+      badge: 'براءة اختراع · الهيئة السعودية للملكية الفكرية · ابتكار حائز على جائزة',
       name: 'نظام صحي ذكي للتنبؤ المبكر بمخاطر القلب والسكتة الدماغية والاستجابة للطوارئ',
       body: 'نظام مدعوم بالذكاء الاصطناعي مصمم للتنبؤ بالحالات الطبية الحرجة في مرحلة مبكرة، من خلال المراقبة الذكية والتحليلات التنبؤية وتقنيات الاستجابة الفورية للطوارئ — يجمع بين رؤية الحاسوب والأجهزة القابلة للارتداء لإنقاذ الوقت الأثمن في الحالات الحرجة.',
     },
@@ -374,14 +374,14 @@ const en: PortfolioContent = {
   ],
   innovationEyebrow: 'Innovation',
   innovationTitle: 'Innovation and patent',
-  innovationBadge: 'Patent · Award-winning innovation',
+  innovationBadge: 'Patent · Saudi Authority for Intellectual Property (SAIP) · Award-winning innovation',
   innovationName:
     'A smart health system for early prediction of heart and stroke risk and emergency response',
   innovationBody:
     'An AI-powered system designed to predict critical medical conditions at an early stage, through smart monitoring, predictive analytics, and immediate emergency-response technologies — combining computer vision and wearable devices to save the most valuable time in critical cases.',
   innovations: [
     {
-      badge: 'Patent · Award-winning innovation',
+      badge: 'Patent · Saudi Authority for Intellectual Property (SAIP) · Award-winning innovation',
       name: 'A smart health system for early prediction of heart and stroke risk and emergency response',
       body: 'An AI-powered system designed to predict critical medical conditions at an early stage, through smart monitoring, predictive analytics, and immediate emergency-response technologies — combining computer vision and wearable devices to save the most valuable time in critical cases.',
     },
