@@ -41,6 +41,7 @@ export interface PortfolioContent {
   innovationBadge: string
   innovationName: string
   innovationBody: string
+  innovations: { badge: string; name: string; body: string }[]
   projectsEyebrow: string
   projectsTitle: string
   liveDemo: string
@@ -192,6 +193,18 @@ const ar: PortfolioContent = {
     'نظام صحي ذكي للتنبؤ المبكر بمخاطر القلب والسكتة الدماغية والاستجابة للطوارئ',
   innovationBody:
     'نظام مدعوم بالذكاء الاصطناعي مصمم للتنبؤ بالحالات الطبية الحرجة في مرحلة مبكرة، من خلال المراقبة الذكية والتحليلات التنبؤية وتقنيات الاستجابة الفورية للطوارئ — يجمع بين رؤية الحاسوب والأجهزة القابلة للارتداء لإنقاذ الوقت الأثمن في الحالات الحرجة.',
+  innovations: [
+    {
+      badge: 'براءة اختراع · ابتكار حائز على جائزة',
+      name: 'نظام صحي ذكي للتنبؤ المبكر بمخاطر القلب والسكتة الدماغية والاستجابة للطوارئ',
+      body: 'نظام مدعوم بالذكاء الاصطناعي مصمم للتنبؤ بالحالات الطبية الحرجة في مرحلة مبكرة، من خلال المراقبة الذكية والتحليلات التنبؤية وتقنيات الاستجابة الفورية للطوارئ — يجمع بين رؤية الحاسوب والأجهزة القابلة للارتداء لإنقاذ الوقت الأثمن في الحالات الحرجة.',
+    },
+    {
+      badge: 'براءة اختراع · الهيئة السعودية للملكية الفكرية',
+      name: 'منظومة ذكية لإدارة الحالات القانونية',
+      body: 'منظومة رقمية ذكية للخدمات القانونية والعدلية تستقبل الحالات القانونية ومستنداتها وتعالجها، وتسترجع المعلومات القانونية المرتبطة بسياق كل حالة، وتدير رحلة المستفيد ضمن بنية تقنية مترابطة — تجمع بين واجهة أمامية وبوابة API للمصادقة والصلاحيات، ووحدات لإدارة القضايا والمستندات والمساعد الذكي والدليل القانوني والتنبيهات والحجوزات، وعامل ذكاء اصطناعي يستخرج النصوص وينشئ تمثيلاتها المتجهية لاسترجاع المعلومات وتوليد المخرجات، مع طبقة بيانات موثوقة تحفظ النصوص الأصلية والمراجع القانونية وسجل العمليات.',
+    },
+  ],
   projectsEyebrow: 'الأعمال',
   projectsTitle: 'المشاريع',
   liveDemo: 'لايف ديمو',
@@ -366,6 +379,18 @@ const en: PortfolioContent = {
     'A smart health system for early prediction of heart and stroke risk and emergency response',
   innovationBody:
     'An AI-powered system designed to predict critical medical conditions at an early stage, through smart monitoring, predictive analytics, and immediate emergency-response technologies — combining computer vision and wearable devices to save the most valuable time in critical cases.',
+  innovations: [
+    {
+      badge: 'Patent · Award-winning innovation',
+      name: 'A smart health system for early prediction of heart and stroke risk and emergency response',
+      body: 'An AI-powered system designed to predict critical medical conditions at an early stage, through smart monitoring, predictive analytics, and immediate emergency-response technologies — combining computer vision and wearable devices to save the most valuable time in critical cases.',
+    },
+    {
+      badge: 'Patent · Saudi Authority for Intellectual Property (SAIP)',
+      name: 'Smart Legal Case Management System',
+      body: 'A smart digital system for legal and judicial services that receives legal cases and their documents, processes them, retrieves the legal information tied to each case’s context, and manages the beneficiary’s journey within a connected technical architecture — combining a front-end interface and an API gateway for authentication and permissions, modules for managing cases, documents, a smart assistant, a legal directory, notifications and bookings, and an AI worker that extracts text and creates its vector representations to retrieve information and generate outputs, together with a trusted data layer that preserves original texts, legal references, and an operations log.',
+    },
+  ],
   projectsEyebrow: 'Work',
   projectsTitle: 'Projects',
   liveDemo: 'Live demo',

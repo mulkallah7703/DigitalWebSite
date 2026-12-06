@@ -270,16 +270,17 @@ export function buildDefaultBundle(): PortfolioBundle {
         textEn: en.experience[index]?.bullets[bulletIndex] || bullet,
       })),
     })),
-    innovations: [
-      {
-        badgeAr: ar.innovationBadge,
-        badgeEn: en.innovationBadge,
-        nameAr: ar.innovationName,
-        nameEn: en.innovationName,
-        bodyAr: ar.innovationBody,
-        bodyEn: en.innovationBody,
-      },
-    ],
+    innovations: (ar.innovations.length
+      ? ar.innovations
+      : [{ badge: ar.innovationBadge, name: ar.innovationName, body: ar.innovationBody }]
+    ).map((item, index) => ({
+      badgeAr: item.badge,
+      badgeEn: en.innovations[index]?.badge || en.innovationBadge || item.badge,
+      nameAr: item.name,
+      nameEn: en.innovations[index]?.name || en.innovationName || item.name,
+      bodyAr: item.body,
+      bodyEn: en.innovations[index]?.body || en.innovationBody || item.body,
+    })),
     projects: ar.projects.map((project, index) => ({
       nameAr: project.name,
       nameEn: en.projects[index]?.name || project.name,
@@ -380,6 +381,11 @@ export function viewFromBundle(bundle: PortfolioBundle, lang: Lang): PortfolioVi
     innovationBadge: pick(bundle.innovations[0]?.badgeAr || '', bundle.innovations[0]?.badgeEn || ''),
     innovationName: pick(bundle.innovations[0]?.nameAr || '', bundle.innovations[0]?.nameEn || ''),
     innovationBody: pick(bundle.innovations[0]?.bodyAr || '', bundle.innovations[0]?.bodyEn || ''),
+    innovations: bundle.innovations.map((item) => ({
+      badge: pick(item.badgeAr, item.badgeEn),
+      name: pick(item.nameAr, item.nameEn),
+      body: pick(item.bodyAr, item.bodyEn),
+    })),
     projectsEyebrow: pick(p.projectsEyebrowAr, p.projectsEyebrowEn),
     projectsTitle: pick(p.projectsTitleAr, p.projectsTitleEn),
     liveDemo: pick(p.liveDemoAr, p.liveDemoEn),
@@ -505,8 +511,37 @@ async function readBundle(client: DbClient): Promise<PortfolioBundle | null> {
   }
 }
 
+async function ensureDefaultInnovations(client: PrismaClient) {
+  const profile = await client.portfolioProfile.findUnique({ where: { id: 'default' } })
+  if (!profile) return
+
+  const defaults = buildDefaultBundle().innovations
+  const existing = await client.portfolioInnovation.findMany({ orderBy: { sortOrder: 'asc' } })
+  const names = new Set(existing.map((item) => item.nameAr.trim()))
+  const missing = defaults.filter((item) => item.nameAr.trim() && !names.has(item.nameAr.trim()))
+  if (!missing.length) return
+
+  const maxSort = existing.reduce((max, item) => Math.max(max, item.sortOrder), -1)
+  await client.portfolioInnovation.createMany({
+    data: missing.map((item, index) => ({
+      badgeAr: item.badgeAr,
+      badgeEn: item.badgeEn,
+      nameAr: item.nameAr,
+      nameEn: item.nameEn,
+      bodyAr: item.bodyAr,
+      bodyEn: item.bodyEn,
+      sortOrder: maxSort + 1 + index,
+    })),
+  })
+}
+
 export async function loadPortfolioViews(client: PrismaClient = db): Promise<Record<Lang, PortfolioView>> {
   try {
+    try {
+      await ensureDefaultInnovations(client)
+    } catch (error) {
+      console.error('[portfolio] ensureDefaultInnovations', error)
+    }
     const bundle = await readBundle(client)
     if (!bundle) return staticViews()
     return { ar: viewFromBundle(bundle, 'ar'), en: viewFromBundle(bundle, 'en') }
@@ -518,6 +553,11 @@ export async function loadPortfolioViews(client: PrismaClient = db): Promise<Rec
 
 export async function loadPortfolioBundle(client: PrismaClient = db): Promise<PortfolioBundle> {
   try {
+    try {
+      await ensureDefaultInnovations(client)
+    } catch (error) {
+      console.error('[portfolio] ensureDefaultInnovations', error)
+    }
     const bundle = await readBundle(client)
     if (bundle) return bundle
   } catch (error) {
@@ -541,7 +581,12 @@ async function writeBundle(client: PrismaClient, bundle: PortfolioBundle) {
 export async function seedPortfolioIfEmpty(client: PrismaClient = db) {
   const existing = await client.portfolioProfile.findUnique({ where: { id: 'default' } })
   if (existing) {
-    console.log('Portfolio already present, skipping')
+    try {
+      await ensureDefaultInnovations(client)
+      console.log('Portfolio already present, ensured default innovations')
+    } catch (error) {
+      console.error('[portfolio] ensureDefaultInnovations', error)
+    }
     return false
   }
   await writeBundle(client, buildDefaultBundle())
