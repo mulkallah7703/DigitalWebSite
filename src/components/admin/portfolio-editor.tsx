@@ -46,6 +46,10 @@ const copy = {
     tags: 'Tags (comma separated)',
     demo: 'Demo URL',
     image: 'Project image',
+    projectCategory: 'Group',
+    categoryInnovation: 'Innovation project',
+    categoryProfessional: 'Professional project',
+    extraLinks: 'Extra links (one per line: Label | https://…)',
     bullets: 'Bullets',
     items: 'Skills',
     showInHero: 'Show in hero',
@@ -102,6 +106,10 @@ const copy = {
     tags: 'الوسوم (مفصولة بفاصلة)',
     demo: 'رابط العرض',
     image: 'صورة المشروع',
+    projectCategory: 'المجموعة',
+    categoryInnovation: 'مشروع ابتكاري',
+    categoryProfessional: 'مشروع احترافي',
+    extraLinks: 'روابط إضافية (رابط في كل سطر: الاسم | https://…)',
     bullets: 'النقاط',
     items: 'المهارات',
     showInHero: 'إظهار في المقدمة',
@@ -577,10 +585,22 @@ export function PortfolioEditor({ initial }: { initial: PortfolioBundle }) {
               <Pair ui={ui} label="Description" ar={project.descAr} en={project.descEn} onAr={(descAr) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, descAr } : row) }))} onEn={(descEn) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, descEn } : row) }))} multiline />
               <Field label={ui.tags} value={project.tags} onChange={(tags) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, tags } : row) }))} />
               <Field label={ui.demo} value={project.demoUrl} onChange={(demoUrl) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, demoUrl } : row) }))} />
+              <Field label={ui.extraLinks} value={project.links} multiline dir="ltr" onChange={(links) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, links } : row) }))} />
+              <div className="space-y-1.5">
+                <Label>{ui.projectCategory}</Label>
+                <select
+                  className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                  value={project.category === 'innovation' ? 'innovation' : 'professional'}
+                  onChange={(event) => setBundle((prev) => ({ ...prev, projects: prev.projects.map((row, i) => i === index ? { ...row, category: event.target.value } : row) }))}
+                >
+                  <option value="innovation">{ui.categoryInnovation}</option>
+                  <option value="professional">{ui.categoryProfessional}</option>
+                </select>
+              </div>
             </div>
           ))}
           <div className="flex gap-2">
-            <Button type="button" variant="outline" onClick={() => setBundle((prev) => ({ ...prev, projects: [...prev.projects, { nameAr: '', nameEn: '', descAr: '', descEn: '', tags: '', demoUrl: '', imageUrl: '' }] }))}>
+            <Button type="button" variant="outline" onClick={() => setBundle((prev) => ({ ...prev, projects: [...prev.projects, { nameAr: '', nameEn: '', descAr: '', descEn: '', tags: '', demoUrl: '', imageUrl: '', category: 'professional', links: '' }] }))}>
               <Plus className="w-4 h-4 me-1" /> {ui.add}
             </Button>
             <Button type="button" onClick={() => save('projects', bundle.projects, true)} disabled={saving}>{saving ? ui.saving : ui.save}</Button>

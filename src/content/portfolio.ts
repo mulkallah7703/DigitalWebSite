@@ -1,3 +1,10 @@
+import {
+  portfolioProjectSeeds,
+  type ProjectCategory,
+  type ProjectLink,
+  parseProjectLinks,
+} from '@/content/portfolio-projects'
+
 export type PortfolioLang = 'en' | 'ar'
 
 export interface PortfolioProject {
@@ -6,6 +13,8 @@ export interface PortfolioProject {
   tags: string[]
   demoUrl?: string
   imageUrl?: string
+  category?: ProjectCategory
+  links?: ProjectLink[]
 }
 
 export interface PortfolioJob {
@@ -75,19 +84,51 @@ const sharedProjects = {
       'https://expo.dev/accounts/noaf.ai/projects/smartrescuer/builds/7ae80b63-de6c-4f0f-80da-4b624a4098ce',
     tags: ['AI', 'Computer Vision', 'Healthcare'],
   },
-  aviation: {
-    demoUrl: 'https://aviationsminute.com/',
-    tags: ['React', 'Node.js', 'MongoDB', 'LMS'],
-  },
-  llms: {
-    demoUrl: 'https://medai2030.com/login',
-    tags: ['AI', 'LLM', 'LMS'],
-  },
   masarak: {
     demoUrl: 'https://masarak-platform.vercel.app/',
     tags: ['AI', 'LegalTech'],
   },
 } as const
+
+function seedProjects(lang: PortfolioLang): PortfolioProject[] {
+  return portfolioProjectSeeds.map((seed) => ({
+    name: lang === 'ar' ? seed.nameAr : seed.nameEn,
+    desc: lang === 'ar' ? seed.descAr : seed.descEn,
+    tags: seed.tags
+      .split(',')
+      .map((tag) => tag.trim())
+      .filter(Boolean),
+    demoUrl: seed.demoUrl || undefined,
+    imageUrl: seed.imageUrl || undefined,
+    category: seed.category,
+    links: parseProjectLinks(seed.links),
+  }))
+}
+
+// Projects that were on the site before the PDF import and are not in it.
+function legacyProjects(lang: PortfolioLang): PortfolioProject[] {
+  const ar = lang === 'ar'
+  return [
+    {
+      name: 'Pulse Ring',
+      demoUrl: sharedProjects.pulse.demoUrl,
+      desc: ar
+        ? 'نظام رعاية صحية واستجابة طوارئ مدعوم بالذكاء الاصطناعي، للكشف المبكر عن الحالات الحرجة باستخدام رؤية الحاسوب والمراقبة الذكية.'
+        : 'An AI-powered healthcare and emergency-response system for early detection of critical conditions using computer vision and smart monitoring.',
+      tags: [...sharedProjects.pulse.tags],
+      category: 'professional',
+    },
+    {
+      name: 'Masarak Platform',
+      demoUrl: sharedProjects.masarak.demoUrl,
+      desc: ar
+        ? 'منصة إرشاد قانوني مدعومة بالذكاء الاصطناعي لتبسيط الإجراءات القضائية وتحسين الوصول للمعلومات القانونية.'
+        : 'An AI-powered legal guidance platform that simplifies judicial procedures and improves access to legal information.',
+      tags: [...sharedProjects.masarak.tags],
+      category: 'professional',
+    },
+  ]
+}
 
 const socialUrls = {
   youtube: 'https://youtube.com/@mulkallah-s8w?si=DPoWg62AZ2kuzlab',
@@ -208,32 +249,7 @@ const ar: PortfolioContent = {
   projectsEyebrow: 'الأعمال',
   projectsTitle: 'المشاريع',
   liveDemo: 'لايف ديمو',
-  projects: [
-    {
-      name: 'Pulse Ring',
-      demoUrl: sharedProjects.pulse.demoUrl,
-      desc: 'نظام رعاية صحية واستجابة طوارئ مدعوم بالذكاء الاصطناعي، للكشف المبكر عن الحالات الحرجة باستخدام رؤية الحاسوب والمراقبة الذكية.',
-      tags: [...sharedProjects.pulse.tags],
-    },
-    {
-      name: 'Aviation Minutes Platform',
-      demoUrl: sharedProjects.aviation.demoUrl,
-      desc: 'الموقع الرسمي لشركة دقيقة طيران الاعلامية',
-      tags: [...sharedProjects.aviation.tags],
-    },
-    {
-      name: 'LLMs Platform',
-      demoUrl: sharedProjects.llms.demoUrl,
-      desc: 'منصة ذكاء اصطناعي مدعومة بنماذج اللغة الكبيرة (LLMs) لتقديم تجارب تعلّم وتفاعل ذكية.',
-      tags: [...sharedProjects.llms.tags],
-    },
-    {
-      name: 'Masarak Platform',
-      demoUrl: sharedProjects.masarak.demoUrl,
-      desc: 'منصة إرشاد قانوني مدعومة بالذكاء الاصطناعي لتبسيط الإجراءات القضائية وتحسين الوصول للمعلومات القانونية.',
-      tags: [...sharedProjects.masarak.tags],
-    },
-  ],
+  projects: [...seedProjects('ar'), ...legacyProjects('ar')],
   educationEyebrow: 'الدراسة',
   educationTitle: 'التعليم',
   education: [
@@ -394,32 +410,7 @@ const en: PortfolioContent = {
   projectsEyebrow: 'Work',
   projectsTitle: 'Projects',
   liveDemo: 'Live demo',
-  projects: [
-    {
-      name: 'Pulse Ring',
-      demoUrl: sharedProjects.pulse.demoUrl,
-      desc: 'An AI-powered healthcare and emergency-response system for early detection of critical conditions using computer vision and smart monitoring.',
-      tags: [...sharedProjects.pulse.tags],
-    },
-    {
-      name: 'Aviation Minutes Platform',
-      demoUrl: sharedProjects.aviation.demoUrl,
-      desc: 'The official website of Aviation Minute media company',
-      tags: [...sharedProjects.aviation.tags],
-    },
-    {
-      name: 'LLMs Platform',
-      demoUrl: sharedProjects.llms.demoUrl,
-      desc: 'An AI platform powered by large language models (LLMs) for smart learning and interaction experiences.',
-      tags: [...sharedProjects.llms.tags],
-    },
-    {
-      name: 'Masarak Platform',
-      demoUrl: sharedProjects.masarak.demoUrl,
-      desc: 'An AI-powered legal guidance platform that simplifies judicial procedures and improves access to legal information.',
-      tags: [...sharedProjects.masarak.tags],
-    },
-  ],
+  projects: [...seedProjects('en'), ...legacyProjects('en')],
   educationEyebrow: 'Study',
   educationTitle: 'Education',
   education: [
