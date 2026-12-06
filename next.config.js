@@ -96,6 +96,7 @@ const nextConfig = {
       { source: '/deals', destination: '/store', permanent: true },
       { source: '/careers', destination: '/about', permanent: true },
       { source: '/home', destination: '/', permanent: true },
+      { source: '/portfolio', destination: '/', permanent: true },
       { source: '/services', destination: '/about', permanent: true },
       { source: '/login', destination: '/auth/login', permanent: true },
       { source: '/register', destination: '/auth/register', permanent: true },

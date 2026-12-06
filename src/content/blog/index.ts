@@ -25,7 +25,7 @@ export const BLOG_AUTHOR = {
     en: 'Software engineering student and full-stack developer focused on AI for healthcare and education',
   },
   photo: '/blog/author.webp',
-  url: '/portfolio',
+  url: '/',
 }
 
 /** Newest first. */

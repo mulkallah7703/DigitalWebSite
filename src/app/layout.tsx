@@ -15,48 +15,47 @@ import { CartDrawer } from '@/components/layout/cart-drawer'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.alsadidigital.com'
-// Default store name (English) - individual pages can override with generateMetadata
-const defaultStoreName = 'Alsadi Store'
+const siteName = 'Mulk Allah Al-Sadi'
+const siteNameAr = 'ملك الله السعدي'
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: `${defaultStoreName} - Premium Digital Products`,
-    template: `%s | ${defaultStoreName}`,
+    default: `${siteNameAr} | ${siteName}`,
+    template: `%s | ${siteName}`,
   },
   description:
-    'Discover premium digital products powered by AI. Software, templates, courses, and more. Fast delivery, secure downloads.',
+    'The personal site of Mulk Allah Al-Sadi: portfolio, digital store, and a blog about AI and productivity.',
   keywords: [
-    'digital products',
-    'software',
-    'templates',
-    'courses',
-    'ebooks',
-    'digital downloads',
-    'AI powered',
+    'Mulk Allah Al-Sadi',
+    'ملك الله السعدي',
+    'portfolio',
+    'digital store',
+    'blog',
+    'AI',
   ],
-  authors: [{ name: defaultStoreName }],
-  creator: defaultStoreName,
+  authors: [{ name: siteName }],
+  creator: siteName,
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'ar_SA',
     url: appUrl,
-    siteName: 'Alsadi',
-    title: `${defaultStoreName} - Premium Digital Products`,
-    description: 'Discover premium digital products powered by AI.',
+    siteName,
+    title: `${siteNameAr} | ${siteName}`,
+    description: 'The personal site of Mulk Allah Al-Sadi: portfolio, digital store, and a blog about AI and productivity.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: defaultStoreName,
+        alt: siteName,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${defaultStoreName} - Premium Digital Products`,
-    description: 'Discover premium digital products powered by AI.',
+    title: `${siteNameAr} | ${siteName}`,
+    description: 'The personal site of Mulk Allah Al-Sadi: portfolio, digital store, and a blog about AI and productivity.',
     images: ['/og-image.png'],
   },
   robots: {

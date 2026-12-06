@@ -17,12 +17,12 @@ export function Footer() {
       { label: t('nav.deals'), href: '/store' },
     ],
     company: [
-      { label: t('nav.home'), href: '/' },
+      { label: t('nav.portfolio'), href: '/' },
+      { label: t('nav.store'), href: '/store' },
+      { label: t('footer.blog'), href: '/blog' },
       { label: t('nav.about'), href: '/about' },
-      { label: t('nav.portfolio'), href: '/portfolio' },
       { label: t('footer.contact'), href: '/contact' },
       { label: t('footer.careers'), href: '/about' },
-      { label: t('footer.blog'), href: '/blog' },
     ],
     support: [
       { label: t('footer.helpCenter'), href: '/help' },
@@ -49,11 +49,11 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
-            <Link href="/store" className="flex items-center gap-2 mb-4">
+            <Link href="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold gradient-text">{t('store.name')}</span>
+              <span className="text-xl font-bold gradient-text">{t('site.name')}</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-6 max-w-xs">
               {t('footer.description')}
@@ -79,7 +79,7 @@ export function Footer() {
             <h4 className="font-semibold mb-4">{t('footer.products')}</h4>
             <ul className="space-y-2">
               {footerLinks.products.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -96,7 +96,7 @@ export function Footer() {
             <h4 className="font-semibold mb-4">{t('footer.company')}</h4>
             <ul className="space-y-2">
               {footerLinks.company.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -113,7 +113,7 @@ export function Footer() {
             <h4 className="font-semibold mb-4">{t('footer.support')}</h4>
             <ul className="space-y-2">
               {footerLinks.support.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -130,7 +130,7 @@ export function Footer() {
             <h4 className="font-semibold mb-4">{t('footer.legal')}</h4>
             <ul className="space-y-2">
               {footerLinks.legal.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -147,7 +147,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} {t('store.name')}. {t('footer.copyright')}
+            © {new Date().getFullYear()} {t('site.name')}. {t('footer.copyright')}
           </p>
           <div className="flex items-center gap-4">
             <span className="text-xs text-muted-foreground">

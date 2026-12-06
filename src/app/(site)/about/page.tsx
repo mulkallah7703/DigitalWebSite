@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { AboutContent } from '@/components/site/info-pages'
 
 export const metadata: Metadata = {
-  title: { absolute: 'من نحن | About — Alsadi' },
-  description: 'تعرّف على منصة السعدي ومؤسسها ملك الله السعدي: متجر رقمي، وخدمات برمجية، ومدونة عربية عن الذكاء الاصطناعي.',
+  title: { absolute: 'عني | About — ملك الله السعدي' },
+  description: 'ملك الله السعدي: طالب هندسة برمجيات ومطوّر full-stack. هذا موقعه الشخصي، وفيه البورتفوليو والمتجر الرقمي ومدونة عن الذكاء الاصطناعي.',
   alternates: { canonical: '/about' },
 }
 

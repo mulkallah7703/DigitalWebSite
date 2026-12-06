@@ -41,6 +41,7 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Store
     'store.name': 'Alsadi Store',
+    'site.name': 'Mulk Allah Al-Sadi',
     // Navigation
     'nav.portfolio': 'Portfolio',
     'nav.products': 'Products',
@@ -56,8 +57,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.store': 'Digital Store',
     'nav.blog': 'Blog',
-    'nav.about': 'About',
-    'nav.contact': 'Contact',
+    'nav.about': 'About me',
+    'nav.contact': 'Contact me',
     // Common
     'common.search': 'Search products...',
     'common.cart': 'Shopping Cart',
@@ -234,10 +235,10 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.termsOfService': 'Terms of Service',
     'footer.cookiePolicy': 'Cookie Policy',
     'footer.products': 'Products',
-    'footer.company': 'Company',
+    'footer.company': 'Site',
     'footer.support': 'Support',
     'footer.legal': 'Legal',
-    'footer.description': 'A premier company specializing in digital services, delivering innovative solutions in design, development, and AI-powered technologies to help businesses grow and scale.',
+    'footer.description': 'The personal site of Mulk Allah Al-Sadi: portfolio, digital store, and a blog about AI and productivity.',
     'footer.copyright': 'All rights reserved.',
     'footer.poweredBy': 'Powered by AI • Built with Next.js',
     // Product
@@ -471,6 +472,7 @@ const translations: Record<Language, Record<string, string>> = {
   ar: {
     // Store
     'store.name': 'متجر السعدي',
+    'site.name': 'ملك الله السعدي',
     // Navigation
     'nav.portfolio': 'البورتفوليو',
     'nav.products': 'المنتجات',
@@ -486,8 +488,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'الرئيسية',
     'nav.store': 'المتجر الرقمي',
     'nav.blog': 'المدونة',
-    'nav.about': 'من نحن',
-    'nav.contact': 'تواصل معنا',
+    'nav.about': 'عني',
+    'nav.contact': 'تواصل معي',
     // Common
     'common.search': 'البحث عن المنتجات...',
     'common.cart': 'سلة التسوق',
@@ -664,10 +666,10 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.termsOfService': 'شروط الخدمة',
     'footer.cookiePolicy': 'سياسة ملفات تعريف الارتباط',
     'footer.products': 'المنتجات',
-    'footer.company': 'الشركة',
+    'footer.company': 'الموقع',
     'footer.support': 'الدعم',
     'footer.legal': 'قانوني',
-    'footer.description': 'شركة رائدة متخصصة في الخدمات الرقمية، تقدم حلولاً مبتكرة في التصميم والتطوير وتقنيات الذكاء الاصطناعي لمساعدة الشركات على النمو والتوسع.',
+    'footer.description': 'الموقع الشخصي لملك الله السعدي: البورتفوليو، والمتجر الرقمي، ومدونة عن الذكاء الاصطناعي والإنتاجية.',
     'footer.copyright': 'جميع الحقوق محفوظة.',
     'footer.poweredBy': 'مدعوم بالذكاء الاصطناعي • مبني بـ Next.js',
     // Product

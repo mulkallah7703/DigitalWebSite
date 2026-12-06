@@ -18,38 +18,41 @@ export async function getStoreName(language: 'en' | 'ar' = 'en'): Promise<string
  * Use this in generateMetadata functions for pages
  */
 export async function generateBaseMetadata(language: 'en' | 'ar' = 'en'): Promise<Metadata> {
-  const storeName = await getStoreName(language)
+  const siteName = language === 'ar' ? 'ملك الله السعدي' : 'Mulk Allah Al-Sadi'
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.alsadidigital.com'
+  const description = language === 'ar'
+    ? 'الموقع الشخصي لملك الله السعدي: البورتفوليو، والمتجر الرقمي، ومدونة عن الذكاء الاصطناعي والإنتاجية.'
+    : 'The personal site of Mulk Allah Al-Sadi: portfolio, digital store, and a blog about AI and productivity.'
 
   return {
     metadataBase: new URL(appUrl),
     title: {
-      default: `${storeName} - Premium Digital Products`,
-      template: `%s | ${storeName}`,
+      default: siteName,
+      template: `%s | ${siteName}`,
     },
-    description: 'Discover premium digital products powered by AI. Software, templates, courses, and more. Fast delivery, secure downloads.',
-    authors: [{ name: storeName }],
-    creator: storeName,
+    description,
+    authors: [{ name: 'Mulk Allah Al-Sadi' }],
+    creator: 'Mulk Allah Al-Sadi',
     openGraph: {
       type: 'website',
       locale: language === 'ar' ? 'ar_SA' : 'en_US',
       url: appUrl,
-      siteName: language === 'ar' ? 'السعدي' : 'Alsadi',
-      title: `${storeName} - Premium Digital Products`,
-      description: 'Discover premium digital products powered by AI.',
+      siteName,
+      title: siteName,
+      description,
       images: [
         {
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: storeName,
+          alt: siteName,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${storeName} - Premium Digital Products`,
-      description: 'Discover premium digital products powered by AI.',
+      title: siteName,
+      description,
       images: ['/og-image.png'],
     },
   }
