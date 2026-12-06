@@ -16,11 +16,9 @@ import { cn } from '@/lib/utils'
 export function useSiteLinks() {
   const { t } = useLanguage()
   return [
-    { href: '/portfolio', label: t('nav.portfolio') },
+    { href: '/', label: t('nav.portfolio') },
     { href: '/store', label: t('nav.store') },
     { href: '/blog', label: t('nav.blog') },
-    { href: '/about', label: t('nav.about') },
-    { href: '/contact', label: t('nav.contact') },
   ]
 }
 
@@ -54,7 +52,7 @@ export function SiteNav() {
   const links = useSiteLinks()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const brand = language === 'ar' ? 'السعدي' : 'Alsadi'
+  const brand = language === 'ar' ? 'ملك الله السعدي' : 'Mulk Allah Al-Sadi'
   const menuLabel = language === 'ar' ? 'القائمة' : 'Menu'
 
   useEffect(() => {
@@ -74,9 +72,9 @@ export function SiteNav() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={brand}>
-          <Image src="/mylogo.jpg" alt="" width={36} height={36} className="rounded-xl object-contain" />
-          <span className="text-base font-bold gradient-text sm:text-lg">{brand}</span>
+        <Link href="/" className="flex min-w-0 shrink items-center gap-2" aria-label={brand}>
+          <Image src="/mylogo.jpg" alt="" width={36} height={36} className="shrink-0 rounded-xl object-contain" />
+          <span className="truncate text-base font-bold gradient-text sm:text-lg">{brand}</span>
         </Link>
 
         <nav className="hidden flex-1 items-center justify-center gap-x-6 lg:flex" aria-label={menuLabel}>
@@ -135,7 +133,7 @@ export function SiteNav() {
             className="glass max-h-[calc(100dvh-4rem)] overflow-y-auto border-t lg:hidden"
           >
             <nav className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-3" aria-label={menuLabel}>
-              {[{ href: '/', label: t('nav.home') }, ...links].map((link) => {
+              {links.map((link) => {
                 const active = isActivePath(pathname, link.href)
                 return (
                   <Link

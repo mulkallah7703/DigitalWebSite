@@ -22,52 +22,52 @@ function PageHero({ title, lead }: { title: string; lead: string }) {
 
 const about = {
   ar: {
-    title: 'من نحن',
-    lead: '«السعدي» منصة عربية مستقلة تجمع المتجر الرقمي والخدمات التقنية والمحتوى التعليمي في مكان واحد.',
+    title: 'عني',
+    lead: 'هذا موقعي الشخصي. تجد فيه البورتفوليو، والمتجر الرقمي، ومدونة عن الذكاء الاصطناعي والإنتاجية.',
     sections: [
       {
-        heading: 'قصتنا',
-        body: 'انطلقت المنصة من ملاحظة بسيطة: كثير من الأدوات التقنية الحديثة، وخاصة أدوات الذكاء الاصطناعي، تبدو صعبة لمن لم يجربها، والشرح العربي الجيد لها ما زال قليلًا. أردنا مكانًا يجد فيه القارئ شرحًا واضحًا، ويجد فيه المتعلم منتجات مفيدة، ويجد فيه صاحب الفكرة من يساعده على تنفيذها تقنيًا.',
+        heading: 'قصتي',
+        body: 'بدأت الموقع من ملاحظة بسيطة: كثير من الأدوات التقنية الحديثة، وخاصة أدوات الذكاء الاصطناعي، تبدو صعبة لمن لم يجربها، والشرح العربي الجيد لها ما زال قليلًا. أردت مكانًا يجد فيه القارئ شرحًا واضحًا، ويجد فيه المتعلم منتجات مفيدة، ويجد فيه صاحب الفكرة من يساعده على تنفيذها تقنيًا.',
       },
       {
-        heading: 'المؤسس',
-        body: 'أسس المنصة ملك الله السعدي، طالب هندسة برمجيات ومطوّر full-stack، شغوف ببناء تقنيات ذكاء اصطناعي تخدم الرعاية الصحية والتعليم وتُحدث أثرًا حقيقيًا في حياة الناس. يمكنك التعرف على خبراته ومشاريعه وأبحاثه بالتفصيل في صفحة البورتفوليو.',
+        heading: 'من أنا',
+        body: 'أنا ملك الله السعدي، طالب هندسة برمجيات ومطوّر full-stack، شغوف ببناء تقنيات ذكاء اصطناعي تخدم الرعاية الصحية والتعليم وتُحدث أثرًا حقيقيًا في حياة الناس. يمكنك التعرف على خبراتي ومشاريعي وأبحاثي بالتفصيل في صفحة البورتفوليو.',
       },
       {
-        heading: 'ماذا نقدم',
+        heading: 'ماذا أقدّم',
         body: 'متجرًا رقميًا للمنتجات والدورات والملفات التي تساعد على التعلم والعمل، وخدمات برمجية تشمل تطوير المواقع وتطبيقات الويب والحلول المعتمدة على الذكاء الاصطناعي، ومدونة تنشر أدلة عملية مجانية عن الأدوات الحديثة والإنتاجية.',
       },
       {
-        heading: 'كيف نعمل',
-        body: 'نحرص على الوضوح والصدق: لا نعد بنتائج مبالغ فيها، وننسب الأفكار إلى أصحابها، ونراجع ما ننشره قبل نشره. وإذا كان لديك ملاحظة أو تصحيح، يسعدنا أن تراسلنا.',
+        heading: 'كيف أعمل',
+        body: 'أحرص على الوضوح والصدق: لا أعد بنتائج مبالغ فيها، وأنسب الأفكار إلى أصحابها، وأراجع ما أنشره قبل نشره. وإذا كان لديك ملاحظة أو تصحيح، يسعدني أن تراسلني.',
       },
     ],
-    portfolio: 'بورتفوليو المؤسس',
-    contact: 'تواصل معنا',
+    portfolio: 'البورتفوليو',
+    contact: 'تواصل معي',
   },
   en: {
-    title: 'About us',
-    lead: 'Alsadi is an independent Arabic platform that brings a digital store, tech services and educational content together in one place.',
+    title: 'About me',
+    lead: 'This is my personal site. Here you will find my portfolio, digital store, and a blog about AI and productivity.',
     sections: [
       {
-        heading: 'Our story',
-        body: 'The platform began with a simple observation: many modern tools, especially AI tools, look difficult until you try them, and good explanations in Arabic are still scarce. We wanted a place where readers find clear explanations, learners find useful products, and people with an idea find help building it.',
+        heading: 'My story',
+        body: 'The site began with a simple observation: many modern tools, especially AI tools, look difficult until you try them, and good explanations in Arabic are still scarce. I wanted a place where readers find clear explanations, learners find useful products, and people with an idea find help building it.',
       },
       {
-        heading: 'The founder',
-        body: 'Alsadi was founded by Mulk Allah Al-Sadi, a software engineering student and full-stack developer passionate about building AI technology that serves healthcare and education and makes a real difference in people’s lives. His experience, projects and research are on the portfolio page.',
+        heading: 'Who I am',
+        body: 'I am Mulk Allah Al-Sadi, a software engineering student and full-stack developer passionate about building AI technology that serves healthcare and education and makes a real difference in people’s lives. My experience, projects and research are on the portfolio page.',
       },
       {
-        heading: 'What we offer',
+        heading: 'What I offer',
         body: 'A digital store of products, courses and files for learning and work; software services including websites, web apps and AI-powered solutions; and a blog with free, practical guides to modern tools and productivity.',
       },
       {
-        heading: 'How we work',
-        body: 'We value clarity and honesty: no exaggerated promises, credit to the original authors of ideas, and a review of everything before it is published. If you have a note or a correction, we would love to hear from you.',
+        heading: 'How I work',
+        body: 'I value clarity and honesty: no exaggerated promises, credit to the original authors of ideas, and a review of everything before it is published. If you have a note or a correction, I would love to hear from you.',
       },
     ],
-    portfolio: 'Founder portfolio',
-    contact: 'Contact us',
+    portfolio: 'Portfolio',
+    contact: 'Contact me',
   },
 }
 
@@ -86,7 +86,7 @@ export function AboutContent() {
         ))}
         <div className="flex flex-col gap-3 pt-4 sm:flex-row">
           <Button asChild variant="gradient">
-            <Link href="/portfolio">
+            <Link href="/">
               {c.portfolio}
               <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
             </Link>

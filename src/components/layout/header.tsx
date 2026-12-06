@@ -53,8 +53,7 @@ export function Header() {
 
   const pathname = usePathname()
   const navLinks = [
-    { href: '/', label: t('nav.home') },
-    { href: '/portfolio', label: t('nav.portfolio') },
+    { href: '/', label: t('nav.portfolio') },
     { href: '/store', label: t('nav.store') },
     { href: '/blog', label: t('nav.blog') },
     { href: '/products', label: t('nav.products') },
@@ -79,7 +78,7 @@ export function Header() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/store" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group">
             <div className="relative">
               <Image
                 src="/mylogo.jpg"
@@ -127,7 +126,7 @@ export function Header() {
           {/* Actions */}
           <div className="flex items-center gap-2">
             <Button asChild variant="ghost" size="sm" className="lg:hidden text-primary px-2">
-              <Link href="/portfolio">{t('nav.portfolio')}</Link>
+              <Link href="/">{t('nav.portfolio')}</Link>
             </Button>
             {/* Mobile Search Toggle */}
             <Button
