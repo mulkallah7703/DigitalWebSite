@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/components/providers/language-provider'
 import type { PortfolioView } from '@/lib/portfolio-db'
 import { PortfolioNav } from '@/components/portfolio/portfolio-nav'
+import { ProjectsShowcase } from '@/components/portfolio/projects-showcase'
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
@@ -161,33 +162,9 @@ export function PortfolioPage({ contentByLang }: { contentByLang: { ar: Portfoli
 
         <section id="projects" className="container mx-auto px-4 py-16 scroll-mt-24">
           <SectionHeading eyebrow={content.projectsEyebrow} title={content.projectsTitle} />
-          <div className="grid md:grid-cols-2 gap-5">
-            {content.projects.map((project, index) => (
-              <article key={`${project.name}-${index}`} className="rounded-2xl border bg-card p-6 flex flex-col">
-                {project.imageUrl ? (
-                  <img src={project.imageUrl} alt={project.name} className="w-full h-40 object-cover rounded-xl mb-4" />
-                ) : null}
-                <h3 className="text-lg font-semibold mb-2">{project.name}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{project.desc}</p>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="text-xs rounded-md border border-primary/40 text-primary px-2.5 py-1">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {project.demoUrl && (
-                  <Button asChild variant="outline" size="sm" className="mt-4 self-start">
-                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      {content.liveDemo}
-                    </a>
-                  </Button>
-                )}
-              </article>
-            ))}
-          </div>
+          <ProjectsShowcase projects={content.projects} language={language} liveDemo={content.liveDemo} />
 
-          <div className="mt-8 rounded-2xl border bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-[1px]">
+          <div className="mt-12 rounded-2xl border bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-[1px]">
             <div className="rounded-2xl bg-card px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-center sm:text-start">
                 <h3 className="text-2xl font-bold gradient-text">{content.myProducts}</h3>

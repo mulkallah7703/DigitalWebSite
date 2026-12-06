@@ -632,6 +632,10 @@ model PortfolioProject {
   tags      String @default("")
   demoUrl   String @default("")
   imageUrl  String @default("")
+  // "innovation" | "professional"
+  category  String @default("professional")
+  // Extra links, one per line: "Label | https://..." (label optional)
+  links     String @default("")
   sortOrder Int    @default(0)
 
   @@index([sortOrder])

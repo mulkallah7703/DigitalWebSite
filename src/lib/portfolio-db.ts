@@ -7,6 +7,8 @@ import {
   type PortfolioContent,
 } from '@/content/portfolio'
 
+import { parseProjectLinks } from '@/content/portfolio-projects'
+
 export type Lang = 'ar' | 'en'
 
 export interface PortfolioProfileData {
@@ -105,6 +107,8 @@ export interface PortfolioBundle {
     tags: string
     demoUrl: string
     imageUrl: string
+    category: string
+    links: string
   }[]
   education: { datesAr: string; datesEn: string; degreeAr: string; degreeEn: string; schoolAr: string; schoolEn: string }[]
   certificates: { textAr: string; textEn: string }[]
@@ -149,6 +153,10 @@ const PROFILE_KEYS: (keyof PortfolioProfileData)[] = [
 
 function str(value: unknown) {
   return typeof value === 'string' ? value : value == null ? '' : String(value)
+}
+
+function normalizeCategory(value: unknown): 'innovation' | 'professional' {
+  return str(value) === 'innovation' ? 'innovation' : 'professional'
 }
 
 function asRecord(value: unknown): Record<string, unknown> {
@@ -288,7 +296,9 @@ export function buildDefaultBundle(): PortfolioBundle {
       descEn: en.projects[index]?.desc || project.desc,
       tags: project.tags.join(', '),
       demoUrl: project.demoUrl || '',
-      imageUrl: '',
+      imageUrl: project.imageUrl || '',
+      category: project.category || 'professional',
+      links: (project.links || []).map((link) => (link.label ? `${link.label} | ${link.url}` : link.url)).join('\n'),
     })),
     education: ar.education.map((item, index) => ({
       datesAr: item.dates,
@@ -395,6 +405,8 @@ export function viewFromBundle(bundle: PortfolioBundle, lang: Lang): PortfolioVi
       tags: tags(project.tags),
       demoUrl: project.demoUrl || undefined,
       imageUrl: project.imageUrl || undefined,
+      category: normalizeCategory(project.category),
+      links: parseProjectLinks(project.links),
     })),
     educationEyebrow: pick(p.educationEyebrowAr, p.educationEyebrowEn),
     educationTitle: pick(p.educationTitleAr, p.educationTitleEn),
@@ -449,6 +461,8 @@ export function viewFromBundle(bundle: PortfolioBundle, lang: Lang): PortfolioVi
       tags: tags(project.tags),
       demoUrl: project.demoUrl || undefined,
       imageUrl: project.imageUrl || undefined,
+      category: normalizeCategory(project.category),
+      links: parseProjectLinks(project.links),
     })),
   }
 }
@@ -496,8 +510,8 @@ async function readBundle(client: DbClient): Promise<PortfolioBundle | null> {
     innovations: innovations.map(({ badgeAr, badgeEn, nameAr, nameEn, bodyAr, bodyEn }) => ({
       badgeAr, badgeEn, nameAr, nameEn, bodyAr, bodyEn,
     })),
-    projects: projects.map(({ nameAr, nameEn, descAr, descEn, tags, demoUrl, imageUrl }) => ({
-      nameAr, nameEn, descAr, descEn, tags, demoUrl, imageUrl,
+    projects: projects.map(({ nameAr, nameEn, descAr, descEn, tags, demoUrl, imageUrl, category, links }) => ({
+      nameAr, nameEn, descAr, descEn, tags, demoUrl, imageUrl, category, links,
     })),
     education: education.map(({ datesAr, datesEn, degreeAr, degreeEn, schoolAr, schoolEn }) => ({
       datesAr, datesEn, degreeAr, degreeEn, schoolAr, schoolEn,
@@ -703,6 +717,8 @@ async function replaceCollections(tx: Prisma.TransactionClient, bundle: Partial<
           tags: str(item.tags),
           demoUrl: str(item.demoUrl),
           imageUrl: str(item.imageUrl),
+          category: normalizeCategory(item.category),
+          links: str(item.links),
           sortOrder: index,
         })),
       })
