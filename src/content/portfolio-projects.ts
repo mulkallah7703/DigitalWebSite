@@ -130,6 +130,20 @@ export const innovationProjectSeeds: PortfolioProjectSeed[] = [
     links: 'https://github.com/mulkallah7703/LifePrintPlatform',
     imageUrl: img('basmat-hayah-lifeprint'),
   },
+  {
+    slug: 'vocascan',
+    category: 'innovation',
+    nameAr: 'VocaScan',
+    nameEn: 'VocaScan',
+    descEn:
+      "A handheld, non-invasive assistive device that helps detect signs of wound infection early by reading the chemical fingerprint (VOCs) microbes leave around a wound. It compares the air above the wound with the same patient's healthy skin, so every patient becomes their own baseline.",
+    descAr:
+      'جهاز محمول غير جراحي يكشف مؤشرات عدوى الجروح مبكرًا عبر قراءة البصمة الكيميائية (VOCs) التي تطلقها الميكروبات، بمقارنة هواء الجرح بجلد المريض السليم كمرجع شخصي، ليدعم الفريق الطبي باكتشاف أسرع دون لمس أو ألم. ويتيح موقعه التفاعلي تجربة المحاكي ومشاهدة البصمتين ومؤشر الاختلاف الكيميائي.',
+    tags: '',
+    demoUrl: 'https://vocascan.vercel.app',
+    links: '',
+    imageUrl: img('vocascan'),
+  },
   // Without a link: kept at the end of the innovation row.
   {
     slug: 'nabeeh',
